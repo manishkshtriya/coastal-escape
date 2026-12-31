@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-look="classic">
+<head>
+<meta charset="utf-8">
+<title>Admin, Coastal Escape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bookings and rooms for the resort team.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/looks.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+<header><a class="brand" href="index.html">Coastal Escape</a><span id="who"></span><button class="plain" type="button" id="logout" hidden>Log out</button></header>
+<main>
+  <h1>Bookings and rooms</h1>
+  <p class="error" id="error" aria-live="assertive"></p>
+
+  <form class="account-forms" id="login" hidden>
+    <p>Log in with an admin account.</p>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+
+  <div id="desk" hidden>
+    <dl class="numbers" id="numbers"></dl>
+
+    <section aria-labelledby="b-title">
+      <div class="bar"><h2 id="b-title">Bookings</h2><div class="sort"><label for="status">Show</label><select id="status"><option value="">All</option><option value="confirmed">Confirmed</option><option value="held">Waiting for payment</option><option value="cancelled">Cancelled</option><option value="expired">Not completed</option><option value="late">Being checked</option></select></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Bookings table"><table><thead><tr><th scope="col">Code</th><th scope="col">Guest</th><th scope="col">Room</th><th scope="col">Dates</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="bookings"></tbody></table></div>
+      <p id="empty" hidden>No bookings here yet.</p>
+    </section>
+
+    <section aria-labelledby="r-title">
+      <h2 id="r-title">Rooms</h2>
+      <p>Changes show on the website straight away. Bookings already made keep their price.</p>
+      <ul class="room-settings" id="rooms"></ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

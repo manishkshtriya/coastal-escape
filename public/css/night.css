@@ -1,0 +1,73 @@
+/* Night: the same five looks after sunset. Only colours change here, never layout. */
+
+[data-mode=dark]{color-scheme:dark;--input:rgb(255 255 255/.07);--input-ink:#fff;--field:#8b938e;--good:#6cc495;--bad:#ff8f7f}
+[data-mode=dark] :is(.slides,.photo,.mosaic) img{filter:brightness(.88)}
+[data-mode=dark] .days .between{background:color-mix(in srgb,var(--pick) 30%,var(--page));color:var(--ink)}
+[data-mode=dark] .pop select,[data-mode=dark] .sort select{background-color:var(--page)}
+
+[data-look=classic][data-mode=dark]{
+  --ivory:#14201c;--green:#f2ecdf;--deep:#0c1512;--brass:#dcb878;--stone:#22322c;--paper:#1b2924;--line:#3d4d46;
+  --soft:#b5bbad;--tint-ink:#f2ecdf;
+  --btn:#dcb878;--btn-ink:#14201c;--btn-hover:#f2ecdf;--btn-hover-ink:#14201c;
+  --panel-line:#3d4d46;--panel-hover:#24342e;--panel-bad:#ff9d8c;--rule:1px solid #55665e;--hair:1px solid #35453e;
+  --pick:#dcb878;--pick-ink:#14201c;
+}
+[data-look=modern][data-mode=dark]{
+  --page:#000;--ink:#fff;--soft:#b8b8b8;--focus:#f6c400;--tint:#1d1d1d;--tint-ink:#fff;--mark:#f6c400;--panel:#111;
+  --btn-hover:#fff;--btn-hover-ink:#000;--rule:1px solid #6a6a6a;--hair:1px solid #3a3a3a;--foot:#0d0d0d;
+}
+[data-look=modern][data-mode=dark] .dining{background:#0d0d0d}
+[data-look=modern][data-mode=dark] .kn{color:#f6c400}
+[data-look=modern][data-mode=dark] dialog:not(.viewer){--page:#121212}
+[data-look=beach][data-mode=dark]{
+  --page:#06222b;--ink:#eaf6f6;--soft:#a9c6cc;--focus:#8fdcee;--tint:#0c3341;--tint-ink:#eaf6f6;--mark:#ff9a85;
+  --top-bg:#06222b;--top-ink:#eaf6f6;--top-line:1px solid #1d4753;
+  --btn:#ff8a72;--btn-ink:#2b0c05;--btn-hover:#fff;--btn-hover-ink:#06222b;
+  --panel:#0b2d38;--panel-ink:#eaf6f6;--panel-soft:#a9c6cc;--panel-line:#1f4c59;--panel-hover:#113b48;--panel-bad:#ffb0a2;
+  --rule:1px solid #2f5d69;--hair:1px solid #1f4c59;--pick:#8fdcee;--pick-ink:#06222b;--here:#ff8a72;--foot:#041820;
+}
+[data-look=heritage][data-mode=dark]{
+  --page:#1e0e0a;--ink:#fbeee6;--soft:#dcbcb0;--focus:#f0b94a;--tint:#2f1711;--tint-ink:#fbeee6;--mark:#f0b94a;
+  --top-bg:#4a100a;--wall:#4a100a;--frame:#a1756a;--foot:#4a100a;
+  --btn:#f0b94a;--btn-ink:#2a120c;--btn-hover:#fff;--btn-hover-ink:#2a120c;
+  --panel:#2a130d;--panel-ink:#fbeee6;--panel-soft:#dcbcb0;--panel-line:#6b4034;--panel-hover:#3a1c14;--panel-bad:#ffb4a4;
+  --rule:1px solid #a1756a;--hair:1px solid #5c372c;--pick:#f0b94a;--pick-ink:#2a120c;
+}
+[data-look=heritage][data-mode=dark] .places{background:#140805}
+[data-look=heritage][data-mode=dark] .benefits{background:#3a1c14;--ink:#fbeee6}
+[data-look=heritage][data-mode=dark] .benefits li{border-color:#f0b94a}
+[data-look=business][data-mode=dark]{
+  --page:#0f1115;--ink:#eceef3;--soft:#a9b0bd;--focus:#9db1ff;--tint:#191c23;--tint-ink:#eceef3;--mark:#9db1ff;--line:#363c48;--over:#eceef3;
+  --top-bg:#0f1115;--top-ink:#eceef3;--top-line:1px solid #363c48;
+  --btn:#8ea5ff;--btn-ink:#0a1030;--btn-hover:#fff;--btn-hover-ink:#0a1030;
+  --panel:#15181e;--panel-ink:#eceef3;--panel-soft:#a9b0bd;--panel-line:#363c48;--panel-hover:#20242d;--panel-bad:#ffb0a2;
+  --rule:1px solid #363c48;--hair:1px solid #2b303a;--pick:#8ea5ff;--pick-ink:#0a1030;--here:#8ea5ff;--foot:#08090c;
+}
+
+/* The same photo by moonlight, for the two looks that keep their photo at night */
+[data-look=modern][data-mode=dark] .hero-pic img{filter:grayscale(1) sepia(1) hue-rotate(178deg) saturate(1.9) brightness(.82) contrast(1.08)}
+[data-look=business][data-mode=dark] .hero-pic img{filter:brightness(.62) saturate(1.25)}
+[data-look=beach][data-mode=dark] .hero-pic img{filter:brightness(.6)}
+@media(min-width:861px){[data-look=beach][data-mode=dark] .hero-pic::after{background:linear-gradient(rgb(4 38 52/.78),transparent 34%),linear-gradient(75deg,rgb(4 38 52/.9),rgb(4 38 52/.62) 48%,transparent 82%)}}
+[data-look=beach][data-mode=dark] .map{background:#0a3040}
+[data-look=beach][data-mode=dark] .map .land{fill:#40402f}
+
+/* ---------- The swipe between day and night ----------
+   motion.js draws these shapes under your finger: a band of sunset sky, a bright edge, and a hint for first visits. */
+html.zoomed{touch-action:auto}
+html:not(.zoomed){touch-action:pan-y pinch-zoom}
+html{overscroll-behavior-x:none}
+.hero{-webkit-user-select:none;user-select:none}
+.wiping,.wiping *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.wave{position:fixed;inset:0;z-index:30;display:none;pointer-events:none;overflow:hidden}
+.wave.on{display:block;view-transition-name:wave}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+.wave .band{fill:url(#dusk);fill-rule:evenodd;opacity:.94}
+.wave .rim{fill:none;stroke:#fff1d0;stroke-width:2.5}
+.wave .glow{fill:none;stroke:#ffc879;stroke-width:16;opacity:.3}
+.wave .far{fill:none}
+.wave.peek .far{fill:#111b33}
+.wave.peek[data-to=light] .far{fill:#ffedc9}
+.wave p{position:absolute;left:clamp(14px,2vw,30px);width:min(24vw,130px);margin:0;transform:translateY(-50%);opacity:0;color:#fff;font:700 1.0625rem/1.3 var(--dock-font,"Mukta Dock"),sans-serif;transition:opacity .25s}
+.wave.peek p{opacity:1;transition-delay:.25s}
+.wave[data-to=light] p{color:#3a2108}

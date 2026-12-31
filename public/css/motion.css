@@ -1,0 +1,96 @@
+/* Motion, in the style of Google's Material Design: things start fast, land softly, and move from where you touched.
+   Everything here is switched off for people who ask their device for less motion. */
+
+:root{--land:cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.3,1.35,.5,1)}
+
+@media(prefers-reduced-motion:no-preference){
+  /* ---------- 1. Front page ---------- */
+  .w{display:inline-block;overflow:hidden;padding:.12em .04em .22em;margin:-.12em -.04em -.22em}
+  .w>span{display:inline-block;animation:word-up 1s var(--land) both}
+  .w:nth-child(2)>span{animation-delay:.08s}.w:nth-child(3)>span{animation-delay:.16s}.w:nth-child(4)>span{animation-delay:.24s}
+  .hero-text p{animation:rise .9s var(--land) .4s both}
+  .book{animation:rise .9s var(--land) .55s both}
+  .dock{animation:dock-up .8s var(--land) .9s both}
+  .hero-pic img{animation:settle 2s var(--land) both}
+
+  /* Modern Classic: the three arches rise out of the ground, one after another */
+  [data-look=classic] .hero-pic{
+    --r:calc(var(--w)/2);--step:calc(var(--w) + var(--gap));
+    --dome:radial-gradient(circle var(--r) at 50% 100%,#000 calc(100% - 1px),transparent);--wall-in:linear-gradient(#000,#000);
+    animation:arch-1 1.1s var(--land) .15s both,arch-2 1.1s var(--land) .29s both,arch-3 1.1s var(--land) .43s both;
+    -webkit-mask:var(--dome) 0 var(--y1)/var(--w) var(--r) no-repeat,var(--wall-in) 0 calc(var(--y1) + var(--r) - 1px)/var(--w) 100% no-repeat,
+      var(--dome) var(--step) var(--y2)/var(--w) var(--r) no-repeat,var(--wall-in) var(--step) calc(var(--y2) + var(--r) - 1px)/var(--w) 100% no-repeat,
+      var(--dome) calc(var(--step)*2) var(--y3)/var(--w) var(--r) no-repeat,var(--wall-in) calc(var(--step)*2) calc(var(--y3) + var(--r) - 1px)/var(--w) 100% no-repeat;
+    mask:var(--dome) 0 var(--y1)/var(--w) var(--r) no-repeat,var(--wall-in) 0 calc(var(--y1) + var(--r) - 1px)/var(--w) 100% no-repeat,
+      var(--dome) var(--step) var(--y2)/var(--w) var(--r) no-repeat,var(--wall-in) var(--step) calc(var(--y2) + var(--r) - 1px)/var(--w) 100% no-repeat,
+      var(--dome) calc(var(--step)*2) var(--y3)/var(--w) var(--r) no-repeat,var(--wall-in) calc(var(--step)*2) calc(var(--y3) + var(--r) - 1px)/var(--w) 100% no-repeat}
+
+  /* ---------- 2. Sections arrive as you reach them. motion.js adds these classes ---------- */
+  .rv{opacity:0;transform:translateY(56px)}
+  .rv-title{clip-path:inset(0 0 105% 0);transform:translateY(70%)}
+  .rv-photo{clip-path:inset(9% 11% round 72px);transform:scale(.96)}
+  .rv.in,.rv-title.in,.rv-photo.in{opacity:1;transform:none;clip-path:inset(-20% -10%);transition:opacity .5s linear,transform .9s var(--land),clip-path .9s var(--land);transition-delay:calc(var(--i,0)*80ms)}
+  .rv-photo.in{clip-path:inset(0 round var(--card-r));transition-duration:.5s,1.1s,1.1s}
+
+  /* ---------- 3. Touch ---------- */
+  .ripple{position:absolute;z-index:1;border-radius:50%;background:currentColor;pointer-events:none;animation:ripple .65s var(--land) forwards}
+  .lit{transition:opacity .25s}
+  .lit.glide{transition:opacity .25s,transform .5s var(--spring),width .5s var(--spring),height .4s var(--land)}
+  .btn:active,.seg:active,.arrow:active,.step button:active{transform:scale(.97)}
+  .btn,.arrow,.step button{transition:background-size .45s var(--ease),background-color .25s,color .3s,border-color .3s,transform .35s var(--spring)}
+  .place-list .photo img,.dishes img{transition:scale .9s var(--land)}
+  .place-list li:hover .photo img,.dishes li:hover img{scale:1.045}
+
+  /* The dark pill in the look switcher slides to the new choice */
+  .dock.pill::before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--pill-w);transform:translateX(var(--pill-x));border-radius:999px;background:var(--dock-on,#fff);transition:transform .55s var(--spring),width .55s var(--spring)}
+  .dock.pill>*{position:relative}
+  .dock.pill [data-set][aria-pressed=true]{background:none}
+
+  /* ---------- 4. Popups, calendar, questions ---------- */
+  .months.next .month{animation:from-right .4s var(--land)}
+  .months.prev .month{animation:from-left .4s var(--land)}
+  .days .from,.days .to{animation:pick .35s var(--spring)}
+  .qa{interpolate-size:allow-keywords}
+  .qa details::details-content{height:0;overflow:clip;opacity:0;transition:height .45s var(--land),opacity .3s,content-visibility .45s allow-discrete}
+  .qa details[open]::details-content{height:auto;opacity:1}
+  .sheet.done dl>div{animation:rise .6s var(--land) both}
+  .sheet.done dl>div:nth-child(2){animation-delay:.06s}.sheet.done dl>div:nth-child(3){animation-delay:.12s}.sheet.done dl>div:nth-child(4){animation-delay:.18s}.sheet.done dl>div:nth-child(n+5){animation-delay:.24s}
+  .sheet.wait::before{content:"";position:sticky;top:-32px;display:block;height:4px;margin:-32px -32px 28px;background:linear-gradient(var(--btn),var(--btn)) 0/40% 100% no-repeat var(--tint);animation:loading 1.3s var(--land) infinite}
+
+  /* ---------- 5. Whole-page changes ---------- */
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-group(wave),::view-transition-new(wave){animation:none}
+  ::view-transition-old(wave){display:none}
+  /* While you scroll into the night, the header and the look switcher stay still and change on their own */
+  :root[data-vt=dusk] .top{view-transition-name:top}
+  :root[data-vt=dusk] .dock{view-transition-name:dock}
+  ::view-transition-group(top),::view-transition-old(top),::view-transition-new(top),::view-transition-group(dock),::view-transition-old(dock),::view-transition-new(dock){animation:none;mix-blend-mode:normal}
+  :root[data-vt=look]::view-transition-new(root){animation:spread .95s var(--land) both}
+  /* A room photo grows into the room page, and shrinks back when you close it */
+  :root[data-vt=open]::view-transition-old(root),:root[data-vt=open]::view-transition-new(root){animation-duration:.45s;animation-timing-function:var(--land)}
+  :root[data-vt=open]::view-transition-old(root){animation-name:fade-out}
+  :root[data-vt=open]::view-transition-new(root){animation-name:fade-in}
+  ::view-transition-group(photo){animation-duration:.55s;animation-timing-function:var(--land);overflow:clip}
+  ::view-transition-old(photo),::view-transition-new(photo){width:100%;height:100%;object-fit:cover}
+  [data-vt=open] .dock{view-transition-name:none}
+  [data-vt=open] dialog,[data-vt=open] dialog::backdrop{transition:none!important}
+}
+
+@property --y1{syntax:"<length>";inherits:false;initial-value:0px}
+@property --y2{syntax:"<length>";inherits:false;initial-value:0px}
+@property --y3{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes arch-1{from{--y1:46vh}}
+@keyframes arch-2{from{--y2:46vh}}
+@keyframes arch-3{from{--y3:46vh}}
+@keyframes word-up{from{transform:translateY(115%) rotate(4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+@keyframes dock-up{from{transform:translate(-50%,160%)}}
+@keyframes settle{from{transform:scale(1.12)}}
+@keyframes ripple{from{transform:scale(0);opacity:.28}to{transform:scale(1);opacity:0}}
+@keyframes from-right{from{opacity:0;transform:translateX(48px)}}
+@keyframes from-left{from{opacity:0;transform:translateX(-48px)}}
+@keyframes pick{from{transform:scale(.6)}}
+@keyframes loading{from{background-position:-70% 0}to{background-position:170% 0}}
+@keyframes spread{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-look="classic" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Coastal Escape: a beach resort near Malpe, Udupi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nineteen rooms and villas under the palms near Malpe beach, Udupi. See rooms, check dates and try the booking. A portfolio demo with sample prices.">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:title" content="Coastal Escape: a beach resort near Malpe, Udupi">
+<meta property="og:description" content="Rooms and villas under the palms, a coastal kitchen, and the island a boat ride away. A portfolio demo by Manish M P.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_IN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320312b'/%3E%3Cpath d='M7 27V15a9 9 0 0 1 18 0v12z' fill='%23f6f3ec'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23dcb878'/%3E%3Cpath d='M7 21h18v6H7z' fill='%2380602c'/%3E%3C/svg%3E">
+<script>
+  /* Pick the look before the page paints, so it never flashes the wrong one. The page always opens in daylight. */
+  (function () {
+    var looks = ['classic', 'modern', 'beach', 'heritage', 'business'], look = location.hash.slice(1);
+    if (looks.indexOf(look) < 0) { try { look = localStorage.getItem('ce-look'); } catch (e) {} }
+    if (looks.indexOf(look) > -1) document.documentElement.dataset.look = look;
+  })();
+  /* Each look has a day photo and a night photo. Only the one on show is loaded:
+     a tall one for phones, a wide one for the rest. */
+  var HERO = {
+    classic: ['classic', 'modern'], modern: ['modern', 'modern'], beach: ['beach', 'business'],
+    heritage: ['heritage', 'stage'], business: ['business', 'business']
+  };
+  function heroName(look, mode) { return HERO[look][mode === 'dark' ? 1 : 0]; }
+  function heroWide(name) { return 'images/hero-' + name + '-1200.webp 1200w, images/hero-' + name + '-1920.webp 1920w'; }
+  // How wide the photo is on a computer. Heritage and Business show it in half of the page, so they can use the smaller file.
+  function heroSizes(look) { return { heritage: '(max-width: 859px) 100vw, 70vw', business: '(max-width: 860px) 100vw, 52vw' }[look] || '100vw'; }
+  function showHero() {
+    var page = document.documentElement.dataset, name = heroName(page.look, page.mode), img = document.getElementById('hero-photo');
+    if (img.dataset.name === name) return;
+    img.dataset.name = name;
+    document.getElementById('hero-tall').srcset = 'images/hero-' + name + '-m.webp';
+    img.sizes = heroSizes(page.look);
+    img.srcset = heroWide(name);
+    img.src = 'images/hero-' + name + '-1920.webp';
+  }
+  /* Ask for the heading font and the first photo right away.
+     Without this the browser only finds them after all the style sheets have arrived, and the photo shows up late. */
+  (function () {
+    var look = document.documentElement.dataset.look, name = heroName(look, 'light');
+    var faces = { classic: ['caslon-700', 'jost-var'], modern: ['halant-700', 'mukta-400'], beach: ['google-sans-var'], heritage: ['rozha-400', 'tiro-400'], business: ['archivo-var'] }[look];
+    function early(settings) { document.head.append(Object.assign(document.createElement('link'), { rel: 'preload' }, settings)); }
+    if (matchMedia('(max-width: 700px)').matches) early({ as: 'image', fetchPriority: 'high', href: 'images/hero-' + name + '-m.webp' });
+    else early({ as: 'image', fetchPriority: 'high', imageSizes: heroSizes(look), imageSrcset: heroWide(name) });
+    faces.forEach(function (face) { early({ as: 'font', type: 'font/woff2', crossOrigin: '', href: 'fonts/' + face + '.woff2' }); });
+  })();
+</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/looks.css">
+<link rel="stylesheet" href="css/night.css">
+<link rel="stylesheet" href="css/motion.css">
+<script src="js/config.js" defer></script>
+<script src="js/resort.js" defer></script>
+<script src="js/rules.js" defer></script>
+<script src="js/looks.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/photos.js" defer></script>
+<script src="js/dates.js" defer></script>
+<script src="js/booking.js" defer></script>
+<script src="js/live.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button class="skip" type="button" id="flip"></button>
+
+<aside class="demo" aria-label="About this demo"><p>Portfolio demo. Coastal Escape is an imagined resort<span class="demo-only">, so prices are samples and nothing is booked.</span><span class="live-only">. Payments are tests, so no real money is taken.</span></p></aside>
+
+<aside class="resume" id="resume" aria-label="Unfinished booking" hidden>
+  <p id="resume-text"></p>
+  <button class="btn small" type="button" id="resume-go">Continue</button>
+  <button class="plain" type="button" id="resume-no">Dismiss</button>
+</aside>
+
+<header class="top" id="top">
+  <a class="brand" href="#main">Coastal Escape</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#rooms">Rooms</a>
+    <a href="#dining">Dining</a>
+    <a href="#places">Experiences</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#questions">Questions</a>
+    <a href="#contact">Contact</a>
+    <button class="live-only" type="button" id="open-account">My stays</button>
+  </nav>
+  <a class="btn small" href="#search"><span class="wide">Check availability</span><span class="narrow">Book</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span></button>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-pic"><picture><source id="hero-tall" media="(max-width: 700px)"><img id="hero-photo" width="1920" height="1280" alt="" fetchpriority="high"></picture><script>showHero()</script></div>
+    <div class="hero-text">
+      <h1 id="hero-title"><span class="w"><span>Escape</span></span> <span class="w"><span>to</span></span> <span class="w"><span>the</span></span> <span class="w"><span>Extraordinary.</span></span></h1>
+      <p>
+        <span data-for="classic">Nineteen rooms and villas under the palms near Malpe, two minutes from the Arabian Sea.</span>
+        <span data-for="modern">Coastal Escape is nineteen rooms and villas under the palms near Malpe, two minutes from the Arabian Sea.</span>
+        <span data-for="beach">Swim before breakfast, take the boat to St Mary’s Island, and be back for lunch on a banana leaf.</span>
+        <span data-for="heritage">A tiled-roof resort on the Udupi coast, close to the Krishna Temple and the all-night Yakshagana stage.</span>
+        <span data-for="business">Free <span class="nb">Wi-Fi</span> in every room, two minutes from the sea and 6 km from Udupi.</span>
+      </p>
+    </div>
+
+    <form class="book" id="search" novalidate aria-label="Check availability">
+      <button class="seg" type="button" data-pick="in" aria-haspopup="dialog"><span>Check-in</span><b><strong id="show-in"></strong> <em id="show-in-day"></em></b></button>
+      <button class="seg" type="button" data-pick="out" aria-haspopup="dialog"><span>Check-out</span><b><strong id="show-out"></strong> <em id="show-out-day"></em></b></button>
+      <button class="seg" type="button" data-pick="guests" aria-haspopup="dialog"><span>Guests and rooms</span><strong id="show-guests"></strong></button>
+      <button class="btn" type="submit">Check availability</button>
+      <p class="deal"><span class="offer"><span data-rule="percent"></span>% off when you stay <span data-rule="nights"></span> nights or more, taken off for you.</span><span class="given" id="given"></span></p>
+      <p class="error" id="form-error" aria-live="polite"></p>
+      <p class="nights" id="show-nights"></p>
+      <i class="lit" aria-hidden="true"></i>
+    </form>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">A small resort that keeps to the pace of the tide</h2>
+    <div class="about-text">
+      <p class="lead">Coastal Escape sits between a coconut grove and the beach near Malpe. There are nineteen rooms and villas, one restaurant and one long pool.</p>
+      <p>Mornings start with the fishing boats coming in. Most evenings end on the sand. In between, there is a hammock, a boat to the island, or nothing at all.</p>
+    </div>
+    <figure class="photo pan about-pic"><img src="images/pool-dusk-1200.webp" srcset="images/pool-dusk-600.webp 600w, images/pool-dusk-800.webp 800w, images/pool-dusk-1200.webp 1200w" sizes="(max-width: 700px) 62vw, (max-width: 900px) 100vw, 66vw" width="1200" height="800" loading="lazy" decoding="async" alt="Palms reflected in a wide pool at dusk, with the sea behind"></figure>
+    <dl class="about-facts">
+      <div><dt>Check-in</dt><dd>From <span data-rule="checkIn"></span></dd></div>
+      <div><dt>Check-out</dt><dd>By <span data-rule="checkOut"></span></dd></div>
+      <div><dt>Beach</dt><dd>2 minutes on foot</dd></div>
+      <div><dt>Udupi town</dt><dd>6 km</dd></div>
+      <div><dt>We speak</dt><dd>Kannada, Tulu, English, Hindi</dd></div>
+    </dl>
+  </section>
+
+  <section class="rooms" id="rooms" tabindex="-1" aria-labelledby="rooms-title">
+    <div class="bar">
+      <h2 id="rooms-title">Rooms and villas</h2>
+      <div class="tools">
+        <label class="tick"><input type="checkbox" id="only"><span>Only show rooms I can book</span></label>
+        <div class="sort"><label for="sort">Sort by</label><select id="sort"><option value="pick">Our order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="size">Sleeps the most</option></select></div>
+      </div>
+    </div>
+    <p class="result" id="result" aria-live="polite" aria-atomic="true"></p>
+    <div class="room-list" id="room-list"></div>
+    <p class="none" id="none" hidden>No room fits this group on these dates. <button class="link" type="button" data-pick="guests">Change guests and rooms</button>, <button class="link" type="button" data-pick="in">change dates</button>, or untick the box to see every room.</p>
+    <noscript><p>This demo needs JavaScript to list the rooms and work out prices.</p></noscript>
+  </section>
+
+  <section class="benefits" id="benefits" aria-labelledby="ben-title">
+    <h2 id="ben-title">Better when you book with us</h2>
+    <ul>
+      <li><h3><span data-rule="percent"></span>% off longer stays</h3><p>Stay <span data-rule="nights"></span> nights or more and it comes off by itself. There is no code to find.</p></li>
+      <li><h3>Free cancellation</h3><p>Change your mind until <span data-rule="cancel"></span> hours before check-in. The summary shows the exact day and time.</p></li>
+      <li><h3>Breakfast included</h3><p>Idli, dosa, fruit and filter coffee, every morning of your stay.</p></li>
+      <li><h3>Pay when you like</h3><p>Pay now or at the resort. The price is the same either way.</p></li>
+    </ul>
+  </section>
+
+  <section class="dining" id="dining" aria-labelledby="dining-title">
+    <figure class="photo pan dining-pic"><img src="images/veranda-1200.webp" srcset="images/veranda-600.webp 600w, images/veranda-800.webp 800w, images/veranda-1200.webp 1200w" sizes="(max-width: 700px) 62vw, (max-width: 900px) 100vw, 60vw" width="1200" height="800" loading="lazy" decoding="async" alt="Open-sided restaurant with wooden tables and teal cushions, looking over a hedge to the water"></figure>
+    <div class="dining-text">
+      <h2 id="dining-title">Lunch comes on a banana leaf</h2>
+      <p>The kitchen cooks two traditions side by side: Udupi’s vegetarian food, made without onion or garlic, and the coconut and chilli curries of the fishing villages.</p>
+    </div>
+    <ul class="dishes">
+      <li><figure class="photo"><img src="images/idli-1200.webp" srcset="images/idli-600.webp 600w, images/idli-800.webp 800w, images/idli-1200.webp 1200w" sizes="(max-width: 700px) 200px, 400px" width="1200" height="800" loading="lazy" decoding="async" alt="Three idlis with coconut chutney and dried chillies on a banana leaf"></figure><h3>Idli and coconut chutney</h3><p>Breakfast, 7.30 to 10.30 am</p></li>
+      <li><figure class="photo"><img src="images/thali-1200.webp" srcset="images/thali-600.webp 600w, images/thali-800.webp 800w, images/thali-1200.webp 1200w" sizes="(max-width: 700px) 200px, 400px" width="1200" height="800" loading="lazy" decoding="async" alt="Steel thali with eight small bowls of curries, curd and vegetables, and a bowl of rice"></figure><h3>The full thali</h3><p>Lunch, 12.30 to 3 pm</p></li>
+      <li><figure class="photo"><img src="images/fry-1200.webp" srcset="images/fry-600.webp 600w, images/fry-800.webp 800w, images/fry-1200.webp 1200w" sizes="(max-width: 700px) 200px, 400px" width="1200" height="800" loading="lazy" decoding="async" alt="Masala fry topped with curry leaves on a banana leaf"></figure><h3>Masala fry on a leaf</h3><p>Fish or paneer. Dinner, 7 to 10.30 pm</p></li>
+    </ul>
+  </section>
+
+  <section class="places" id="places" aria-labelledby="places-title">
+    <div class="places-head">
+      <p class="kn" lang="kn" aria-hidden="true">ಕರಾವಳಿ</p>
+      <h2 id="places-title">Out along Karavali, the coast</h2>
+    </div>
+    <ul class="place-list" id="place-list"></ul>
+  </section>
+
+  <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">A look around</h2>
+    <ul class="mosaic" id="mosaic"></ul>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div>
+      <h2 id="reviews-title">Guest reviews</h2>
+      <p>Coastal Escape is a demo, so it has had no guests and has no reviews. This is the layout a real resort would fill with real ones, each linked to where it was posted.</p>
+    </div>
+    <figure class="review-sample">
+      <blockquote><p>The guest’s own words go here, copied exactly, in two or three lines.</p></blockquote>
+      <figcaption><strong>Guest’s name</strong><span>Room they stayed in, month and year</span><span>Link to the original review</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="q-title">
+    <h2 id="q-title">Questions guests ask</h2>
+    <div class="qa">
+      <details open><summary>Is Coastal Escape a real resort?</summary><p>No. It is a portfolio project. The places nearby are real, but the resort, its prices and its free rooms are made up. <span class="demo-only">The booking steps work, and nothing is reserved or charged.</span><span class="live-only">Bookings are saved so you can try everything, and payments run in Razorpay’s test mode.</span></p></details>
+      <details><summary>Which room suits a family?</summary><p>The Family Suite sleeps four in two big beds. Add your children in the guest box and every room tells you if you fit, or how many rooms you need.</p></details>
+      <details><summary>How does free cancellation work?</summary><p>You can cancel for free until <span data-rule="cancel"></span> hours before check-in. The site turns that into a day and time for your dates, so there is nothing to work out.</p></details>
+      <details><summary>When is the best time to come?</summary><p>October to May is best for the beach and the island boats. June to September is the monsoon: green and quiet, with rough sea and no boats.</p></details>
+      <details><summary>Is there step-free access?</summary><p>Garden Rooms have no steps and a wide bathroom door. The ground floor of each Pool Villa is step-free too. Every room lists its own steps.</p></details>
+      <details><summary>What if a room is full on my dates?</summary><p>The room says which night is full and offers the next dates that are free. One tap moves your whole search to them.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact-text">
+      <h2 id="contact-title">Find us by the sea</h2>
+      <p>Near Malpe Beach, Udupi district, Karnataka. This is where the resort would be.</p>
+      <dl>
+        <div><dt>By train</dt><dd>Udupi station, then about 25 minutes by road</dd></div>
+        <div><dt>By air</dt><dd>Mangaluru airport, then about 1.5 hours by road</dd></div>
+        <div><dt>By road</dt><dd>About 420 km from Bengaluru</dd></div>
+        <div><dt>Email</dt><dd>stay@coastalescape.example <small>(sample)</small></dd></div>
+        <div><dt>Phone</dt><dd>+91 00000 00000 <small>(sample)</small></dd></div>
+      </dl>
+      <p class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Malpe+Beach+Udupi" target="_blank" rel="noopener">Open Malpe in Google Maps</a></p>
+    </div>
+    <svg class="map" viewBox="0 0 480 560" role="img" aria-label="Sketch map of the coast, north to south: Maravanthe, Malpe with St Mary’s Island offshore, Udupi just inland, Kaup, and Mangaluru">
+      <path class="land" d="M250 0C262 60 236 96 246 150s-22 84-14 132 26 70 22 118 22 76 26 160H480V0z"/>
+      <path class="shore" d="M250 0C262 60 236 96 246 150s-22 84-14 132 26 70 22 118 22 76 26 160"/>
+      <path class="boat" d="M226 250C200 236 172 238 146 248"/>
+      <ellipse cx="136" cy="250" rx="9" ry="15"/>
+      <g><circle cx="246" cy="70" r="5"/><circle cx="322" cy="292" r="5"/><circle cx="252" cy="378" r="5"/><circle cx="292" cy="520" r="5"/></g>
+      <circle class="here" cx="236" cy="246" r="10"/>
+      <text x="262" y="76">Maravanthe</text><text x="262" y="238" class="big">Coastal Escape</text><text x="262" y="260">Malpe</text><text x="336" y="298">Udupi</text><text x="268" y="384">Kaup lighthouse</text><text x="308" y="526">Mangaluru</text>
+      <text x="112" y="296" class="mid">St Mary’s Island</text><text x="96" y="440" class="sea">Arabian Sea</text><text x="24" y="540" class="tiny">Not to scale</text>
+    </svg>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="f-about">
+    <p class="brand">Coastal Escape</p>
+    <p>A portfolio project. The resort is imagined, and no real money is taken.</p>
+    <p>Designed and built by Manish M P</p>
+    <p class="f-links"><a href="https://github.com/manishkshtriya">GitHub</a> <a href="https://www.linkedin.com/in/manishmp">LinkedIn</a></p>
+  </div>
+  <nav aria-label="Stay"><h2>Stay</h2><a href="#rooms">Rooms and villas</a><a href="#benefits">Booking with us</a><a href="#dining">Dining</a><a href="#reviews">Reviews</a></nav>
+  <nav aria-label="Explore"><h2>Explore</h2><a href="#about">The resort</a><a href="#places">Experiences</a><a href="#gallery">Gallery</a></nav>
+  <nav aria-label="Help"><h2>Help</h2><a href="#questions">Questions</a><a href="#contact">Contact and directions</a><a href="#search">Check availability</a></nav>
+  <details class="credits"><summary>Photo credits</summary>
+    <p>The resort and room photos are free stock photos of other places, used to show the design. All photos have been cropped and resized.</p>
+    <ul id="credit-list"></ul>
+  </details>
+</footer>
+
+<div class="dock" role="region" aria-label="Change the look of this site">
+  <span class="dock-title">One site, five looks</span>
+  <label class="dock-list"><span>Look</span><select id="look-select"><option value="classic">Modern Classic</option><option value="modern">Modern</option><option value="beach">Beach</option><option value="heritage">Heritage</option><option value="business">Business</option></select></label>
+  <button type="button" data-set="classic" aria-pressed="true">Modern Classic</button>
+  <button type="button" data-set="modern" aria-pressed="false">Modern</button>
+  <button type="button" data-set="beach" aria-pressed="false">Beach</button>
+  <button type="button" data-set="heritage" aria-pressed="false">Heritage</button>
+  <button type="button" data-set="business" aria-pressed="false">Business</button>
+</div>
+
+<dialog class="pop" id="calendar" aria-labelledby="cal-title">
+  <div class="pop-head"><h2 id="cal-title" tabindex="-1">Choose your dates</h2><button class="x" type="button" data-close aria-label="Close dates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p id="cal-help" aria-live="polite"></p>
+  <div class="months" id="months"></div>
+  <p class="cal-key"><i></i>Busy night, few rooms left (sample)</p>
+  <div class="pop-foot"><button class="plain" type="button" id="cal-prev">Earlier</button><button class="plain" type="button" id="cal-next">Later</button><button class="btn" type="button" id="cal-done">Use these dates</button></div>
+</dialog>
+
+<dialog class="pop small-pop" id="guests" aria-labelledby="guests-title">
+  <div class="pop-head"><h2 id="guests-title" tabindex="-1">Guests and rooms</h2><button class="x" type="button" data-close aria-label="Close guests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="steppers"></div>
+  <p class="error" id="guests-note" aria-live="polite"></p>
+  <div class="pop-foot"><button class="btn" type="button" data-close>Done</button></div>
+</dialog>
+
+<dialog class="page" id="room-page" aria-labelledby="page-title"></dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+  <figure><img id="viewer-img" alt=""><figcaption><span id="viewer-text"></span> <span id="viewer-count"></span></figcaption></figure>
+  <button class="x" type="button" data-close aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="arrow prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="arrow next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+</dialog>
+
+<dialog class="pop" id="account" aria-labelledby="account-title">
+  <div class="pop-head"><h2 id="account-title" tabindex="-1">My stays</h2><button class="x" type="button" data-close aria-label="Close my stays"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="account-body"></div>
+  <p class="error" id="account-error" aria-live="assertive"></p>
+</dialog>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <h2 id="sheet-title" tabindex="-1">Your stay</h2>
+  <p id="sheet-note" aria-live="polite"></p>
+  <dl id="sheet-list"></dl>
+  <div id="sheet-choices">
+    <fieldset id="extras"><legend>Add to your stay</legend></fieldset>
+    <fieldset class="pay"><legend>Payment</legend>
+      <label><input type="radio" name="pay" id="pay-hotel" value="hotel" checked><span>Pay at the resort</span></label>
+      <label><input type="radio" name="pay" id="pay-now" value="now"><span>Pay now <small class="demo-only">Demo, no card needed</small><small class="live-only" id="pay-hint">Razorpay test payment</small></span></label>
+    </fieldset>
+    <fieldset class="live-only guest" id="guest"><legend>Your details</legend>
+      <label for="g-name">Name</label><input id="g-name" autocomplete="name" maxlength="80" required>
+      <label for="g-email">Email</label><input id="g-email" type="email" autocomplete="email" maxlength="120" required>
+      <label for="g-phone">Mobile number</label><input id="g-phone" type="tel" autocomplete="tel" maxlength="24" required>
+    </fieldset>
+  </div>
+  <dl id="sheet-price" aria-live="polite" aria-atomic="true"></dl>
+  <div class="sheet-foot"><p class="error" id="sheet-error" aria-live="assertive"></p><button class="btn" type="button" id="confirm"></button><a class="plain" id="share" target="_blank" rel="noopener" href="https://wa.me/">Share on WhatsApp</a><button class="plain" type="button" id="close">Go back</button></div>
+</dialog>
+</body>
+</html>

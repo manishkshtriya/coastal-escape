@@ -1,0 +1,379 @@
+/* Five looks. Each one has two parts:
+   1. Variables: colours, fonts, corners, lines
+   2. Layout:    where the hero photo sits and how the rooms are arranged */
+
+/* In every look the header button is only an outline over the photo, so the button in the booking bar leads */
+.top:not(.solid,.open) .btn{--btn:transparent;--btn-ink:currentColor;border-color:currentColor}
+
+/* ================= MODERN CLASSIC: ivory, bottle green and old brass =================
+   A white sea-facing arcade: one photo of the coast, seen through three arches.
+   To change a colour, change it here once. */
+[data-look=classic]{
+  --ivory:#f6f3ec;--green:#20312b;--deep:#20312b;--line:#cdc5b3;--brass:#80602c;--stone:#e8e2d5;--paper:#fffdf9;
+  --page:var(--ivory);--ink:var(--green);--soft:#586159;--focus:var(--brass);--tint:var(--stone);--tint-ink:var(--green);--mark:var(--brass);
+  --display:"Libre Caslon Condensed","Big Caslon",Georgia,serif;--display-w:700;--track:-.012em;
+  --body:Jost,"Century Gothic",sans-serif;--strong:500;--num:"Libre Caslon Condensed",Georgia,serif;--num-w:700;
+  --h1:clamp(2.875rem,6.3vw,6rem);--h2:clamp(2.375rem,4.4vw,4.125rem);--h3:clamp(1.5rem,1.9vw,1.875rem);
+  --over:var(--green);--top-bg:var(--ivory);--top-ink:var(--green);--top-line:1px solid var(--line);
+  --btn:#20312b;--btn-ink:#fffdf9;--btn-hover:#80602c;--btn-hover-ink:#fff;--btn-r:999px;--card-r:24px;--round:999px;--tile-r:18px;--day-r:999px;--field:#8a8677;
+  --panel:var(--paper);--panel-ink:var(--green);--panel-soft:var(--soft);--panel-line:#d8d1c1;--panel-hover:#f1ece1;--panel-bad:#9b2c1f;
+  --rule:1px solid #b9b09b;--hair:1px solid #d3cbba;--good:#2f6b4a;--bad:#9b2c1f;--pick:var(--green);--pick-ink:#fffdf9;--here:var(--brass);
+  --foot:var(--deep);--foot-ink:#f6f3ec;
+}
+[data-look=classic] .demo{background:var(--deep);color:#f6f3ec}
+/* Links on the left, the name in the middle, like a letterhead */
+@media(min-width:1400px){
+  [data-look=classic] .top nav{order:-1;margin-left:-13px}
+  [data-look=classic] .top .brand{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:1.875rem}
+  [data-look=classic] .top #open-account{position:absolute;right:calc(var(--gut) + 196px)}
+  [data-look=classic] .top .btn{margin-left:auto}
+}
+[data-look=classic] .hero{container-type:inline-size;grid-template-rows:auto minmax(170px,1fr) auto;padding-block-end:116px!important}
+[data-look=classic] .hero-text{grid-row:1;text-align:center;padding-top:clamp(12px,2.6svh,32px)}
+[data-look=classic] .hero-text p{margin:clamp(10px,1.6svh,18px) auto 0;max-width:42em;text-wrap:balance}
+[data-look=classic] .hero-pic{--n:3;--gap:clamp(12px,1.8cqw,26px);--w:calc((100cqw - (var(--n) - 1)*var(--gap))/var(--n));grid-row:2;position:relative;inset:auto;z-index:0;margin-top:clamp(18px,3svh,36px);min-height:calc(var(--w)*.58);animation:none;
+  -webkit-mask:radial-gradient(circle calc(var(--w)/2) at calc(var(--w)/2) 100%,#000 calc(100% - 1px),transparent) 0 0/calc(var(--w) + var(--gap)) calc(var(--w)/2) repeat-x,linear-gradient(90deg,#000 var(--w),transparent 0) 0 calc(var(--w)/2 - 1px)/calc(var(--w) + var(--gap)) 100% repeat-x;
+  mask:radial-gradient(circle calc(var(--w)/2) at calc(var(--w)/2) 100%,#000 calc(100% - 1px),transparent) 0 0/calc(var(--w) + var(--gap)) calc(var(--w)/2) repeat-x,linear-gradient(90deg,#000 var(--w),transparent 0) 0 calc(var(--w)/2 - 1px)/calc(var(--w) + var(--gap)) 100% repeat-x}
+[data-look=classic] .hero-pic img{position:absolute;inset:0;object-position:50% 40%}
+/* At night the photo is moved so the setting sun sits in the middle of an arch */
+[data-look=classic][data-mode=dark] .hero-pic img{width:155%;max-width:none;left:-.8%!important;right:auto!important;object-position:0 17%}
+@media(max-width:860px){[data-look=classic][data-mode=dark] .hero-pic img{width:120%;left:-14%!important}}
+@media(max-width:700px){[data-look=classic][data-mode=dark] .hero-pic img{width:110%;left:-6.7%!important}}
+@media(max-width:559px){[data-look=classic][data-mode=dark] .hero-pic img{width:175%;left:-.4%!important;object-position:0 12%}}
+/* The arches stay still and the coast moves behind them as you scroll */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){[data-look=classic] .hero-pic img{inset:-9% 0;height:118%;animation:coast linear both;animation-timeline:scroll(root);animation-range:0 90vh}}}
+@keyframes coast{to{transform:translateY(7%)}}
+/* A bar of frosted glass, round like the arches it floats over */
+[data-look=classic] .book{--book-r:999px;--seg-r:999px;--badge:var(--stone);--badge-on:var(--brass);--badge-on-ink:var(--paper);grid-row:3;z-index:1;width:min(100%,1080px);margin:-62px auto 0;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--glass-line);box-shadow:0 30px 60px -24px rgb(18 32 26/.5),0 4px 14px -6px rgb(18 32 26/.2)}
+[data-look=classic]{--glass:rgb(255 253 249/.84);--glass-line:rgb(255 255 255/.75)}
+@media(min-width:861px) and (max-height:720px){[data-look=classic] .hero{padding-block-end:142px!important}[data-look=classic] .hero-pic{min-height:calc(var(--w)*.52)}[data-look=classic] .book{margin-top:-68px}}
+[data-look=classic] :is(.about-pic,.dining-pic,.place-list .photo){border-radius:24px;overflow:hidden}
+[data-look=classic] .dishes .photo{border-radius:18px;overflow:hidden}
+@media(max-width:700px){[data-look=classic] .dining-pic{border-radius:0}}
+[data-look=classic][data-mode=dark]{--glass:rgb(24 38 33/.8);--glass-line:rgb(255 255 255/.16)}
+@media(min-width:861px){
+  [data-look=classic] .seg{margin:7px 0 7px 7px;padding-block:14px;min-height:92px}
+  [data-look=classic] .seg:nth-child(1){padding-left:40px}
+  [data-look=classic] .book .btn{margin:14px;min-height:78px;padding-inline:40px}
+  [data-look=classic] :is(.deal,.book .error){position:absolute;inset:calc(100% + 13px) 0 auto;padding:0;text-align:center;color:var(--ink)}
+  [data-look=classic] .book .error{color:var(--bad)}
+  [data-look=classic] .book:has(.error:not(:empty)) .deal{visibility:hidden}
+}
+@media(max-width:860px){
+  [data-look=classic] .hero{grid-template-rows:auto auto auto;min-height:0;padding-block-end:56px!important}
+  [data-look=classic] .hero-pic{--n:1;min-height:0;height:min(92cqw,28svh)}
+  [data-look=classic] .book{--book-r:30px;--seg-r:24px;margin-top:-44px;width:auto;margin-inline:0}
+}
+@media(min-width:560px) and (max-width:860px){[data-look=classic] .hero-pic{--n:2;height:62cqw}}
+/* Everything below sits on one centre line */
+[data-look=classic] :is(.about,.benefits,.gallery,.dining)>h2,[data-look=classic] .places-head,[data-look=classic] .dining-text{text-align:center;margin-inline:auto}
+[data-look=classic] .about{gap:28px;justify-items:center}
+[data-look=classic] .about h2{max-width:13em}
+[data-look=classic] .about-text{max-width:40em;text-align:center}
+[data-look=classic] .about-facts{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;border-block:var(--rule);margin-top:20px}
+[data-look=classic] .about-facts div{border:0;padding:20px 12px}
+[data-look=classic] .about-pic{order:4;width:100%;aspect-ratio:21/9;margin-top:20px}
+@media(max-width:700px){[data-look=classic] .about-facts{grid-template-columns:1fr 1fr}[data-look=classic] .about-facts div:last-child{grid-column:1/-1}[data-look=classic] .about-pic{aspect-ratio:3/2}}
+/* Rooms: one wide plate each, with the words in three columns below */
+[data-look=classic] .rooms{padding-top:0}
+[data-look=classic] .room-list{gap:clamp(64px,8vw,120px)}
+[data-look=classic] .room-text{padding-top:26px}
+[data-look=classic] .room h3{font-size:clamp(2.125rem,3.2vw,3.125rem);line-height:1.05}
+[data-look=classic] .amen li::before{height:5px;width:5px;top:.66em;transform:rotate(45deg)}
+[data-look=classic] .btn{letter-spacing:.01em}
+@media(min-width:900px){
+  [data-look=classic] .room .track{aspect-ratio:2.05}
+  [data-look=classic] .room-text{display:grid;grid-template:auto auto 1fr/minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(32px,4.4vw,72px)}
+  [data-look=classic] .room h3{grid-area:1/1}
+  [data-look=classic] .about-room{grid-area:2/1}
+  [data-look=classic] .room .amen{grid-area:3/1;align-content:start}
+  [data-look=classic] .room .facts{grid-area:1/2/4/3;margin-top:6px;align-content:start}
+  [data-look=classic] .room-foot{grid-area:1/3/4/4;margin-top:4px}
+}
+[data-look=classic] .dining{--soft:#c5cbc2;--focus:#e5c98f;background:var(--deep);color:#f6f3ec;gap:clamp(32px,4.5vw,64px)}
+[data-look=classic] .dining-text{order:-1;max-width:44em}
+[data-look=classic] .dining-pic{aspect-ratio:21/9}
+[data-look=classic] .dishes{gap:clamp(20px,2.6vw,40px)}
+[data-look=classic] .dishes li{text-align:center}
+@media(max-width:700px){[data-look=classic] .dining-pic{aspect-ratio:3/2;margin-inline:calc(-1*var(--gut))}[data-look=classic] .dishes li{text-align:left}}
+[data-look=classic] .kn{display:block;color:var(--brass);font-size:clamp(2rem,3.4vw,3rem)}
+[data-look=classic] .place-list{gap:clamp(44px,5vw,72px) clamp(24px,3.4vw,56px)}
+@media(min-width:861px){
+  [data-look=classic] .place-list{grid-template-columns:repeat(12,minmax(0,1fr))}
+  [data-look=classic] .place-list li{grid-column:span 4}
+  [data-look=classic] .place-list li:nth-child(-n+4){grid-column:span 6}
+}
+[data-look=classic] .mosaic{gap:clamp(8px,1.2vw,18px)}
+[data-look=classic] .benefits{background:var(--stone)}
+[data-look=classic] .benefits ul{gap:0}
+[data-look=classic] .benefits li{padding:22px 28px;text-align:center;border-top:1px solid var(--line)}
+@media(min-width:1180px){
+  [data-look=classic] .benefits ul{grid-template-columns:repeat(4,1fr)}
+  [data-look=classic] .benefits li{padding-block:8px;border-top:0}
+  [data-look=classic] .benefits li+li{border-left:1px solid var(--line)}
+}
+[data-look=classic] .review-sample{background:var(--paper);border:1px dashed var(--field)}
+[data-look=classic] .sheet,[data-look=classic] .pop{--page:var(--paper)}
+[data-look=classic] .dock{--dock:#20312b;--dock-on:#f6f3ec;--dock-on-ink:#20312b}
+
+/* ================= MODERN: black and white, with turmeric yellow and kumkum red =================
+   Yellow is for the main button and chosen dates. Red is for one section and for "full" notices. */
+[data-look=modern]{
+  --page:#fff;--ink:#000;--soft:#595959;--focus:#c4122f;--tint:#f3f3f1;--tint-ink:#000;--mark:#c4122f;
+  --display:Halant,Georgia,serif;--display-w:700;--track:-.02em;
+  --body:Mukta,"Segoe UI",sans-serif;--dock-font:Mukta;--strong:700;--num:Halant,Georgia,serif;--num-w:700;
+  --h1:clamp(3rem,6.1vw,6rem);--h2:clamp(2.375rem,4.6vw,4.5rem);--h3:clamp(1.625rem,2vw,2rem);
+  --over:#fff;--top-bg:#000;--top-ink:#fff;--top-line:0;
+  --btn:#f6c400;--btn-ink:#000;--btn-hover:#000;--btn-hover-ink:#fff;--btn-r:0;--card-r:0;
+  --panel:#000;--panel-ink:#fff;--panel-soft:#c9c9c9;--panel-line:#4a4a4a;--panel-hover:#262626;--panel-bad:#ffd84a;
+  --rule:1px solid #000;--hair:1px solid #cfcfcf;--good:#1d7a46;--bad:#c4122f;--pick:#f6c400;--pick-ink:#000;--here:#f6c400;
+  --foot:#000;--foot-ink:#fff;
+}
+/* The thread: one yellow and one red line, like the state flag. It fills as you scroll and edges the booking panel. */
+[data-look=modern] .top::after,[data-look=modern] .book::before{content:"";background:linear-gradient(#f6c400 50%,#c4122f 50%)}
+[data-look=modern] .top::after{position:absolute;inset:auto 0 0;height:4px;transform:scaleX(0);transform-origin:left}
+@supports(animation-timeline:scroll()){[data-look=modern] .top::after{animation:fill linear both;animation-timeline:scroll(root)}}
+@keyframes fill{to{transform:none}}
+[data-look=modern] .demo{background:#000}
+[data-look=modern] .top .btn:hover,[data-look=modern] .book .btn:hover,[data-look=modern] .dining .btn:hover{--fill:#fff;color:#000}
+[data-look=modern] .top :focus-visible,[data-look=modern] .hero :focus-visible,[data-look=modern] .benefits :focus-visible,[data-look=modern] .dining :focus-visible,[data-look=modern] .gallery :focus-visible,[data-look=modern] .foot :focus-visible{outline-color:#f6c400}
+
+/* Hero: sun on the left, words over the dark palms on the right */
+[data-look=modern] .hero{grid-template-rows:1fr auto;padding-block-end:86px!important}
+[data-look=modern] .hero-pic img{object-position:50% 38%}
+[data-look=modern] .hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.45),transparent 20%,transparent 60%,rgb(0 0 0/.5)),linear-gradient(270deg,rgb(0 0 0/.45),transparent 58%)}
+[data-look=modern] .hero-text{justify-self:end;align-self:center;width:min(100%,45vw,640px);padding-block:24px 40px}
+[data-look=modern] .book{padding-top:4px}
+[data-look=modern] .book::before{position:absolute;inset:0 0 auto;height:4px}
+@media(max-width:860px){
+  [data-look=modern] .hero{grid-template-rows:minmax(340px,51svh) auto;padding-inline:0;padding-bottom:0!important;min-height:0}
+  [data-look=modern] .hero-pic{bottom:auto;height:calc(max(340px,51svh) + var(--top-h))}
+  [data-look=modern] .hero-pic::after{background:linear-gradient(rgb(0 0 0/.5),transparent 26%,transparent 38%,rgb(0 0 0/.82) 86%,#000)}
+  [data-look=modern] .hero-text{justify-self:stretch;align-self:end;width:auto;padding:0 var(--gut) 28px}
+}
+
+/* About: a wide statement, then a photo that runs off the left edge */
+[data-look=modern] .about h2{max-width:14em}
+@media(min-width:900px){
+  [data-look=modern] .about{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+  [data-look=modern] .about h2{grid-column:1}
+  [data-look=modern] .about-text{align-self:end}
+  [data-look=modern] .about-pic{margin-left:calc(-1*var(--gut));margin-top:clamp(20px,3vw,48px)}
+  [data-look=modern] .about-facts{align-self:end}
+}
+/* Rooms: big photos that take turns touching the left and right edge */
+[data-look=modern] .rooms{padding-top:0}
+[data-look=modern] .room-list{gap:clamp(64px,8.5vw,136px)}
+[data-look=modern] .room{display:grid;gap:26px clamp(32px,5vw,88px);align-items:center}
+[data-look=modern] .room h3{font-size:clamp(2.125rem,3.4vw,3.375rem);line-height:1}
+@media(min-width:900px){
+  [data-look=modern] .room{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+  [data-look=modern] .room .slides{margin-left:calc(-1*var(--gut))}
+  [data-look=modern] .room:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.62fr)}
+  [data-look=modern] .room:nth-child(even) .slides{order:2;margin:0 calc(-1*var(--gut)) 0 0}
+}
+@media(max-width:899px){[data-look=modern] .room .slides,[data-look=modern] .about-pic,[data-look=modern] .dining-pic{margin-inline:calc(-1*var(--gut))}}
+[data-look=modern] .benefits{background:#c4122f;color:#fff}
+[data-look=modern] .benefits li{border-top:1px solid rgb(255 255 255/.6);padding-top:18px}
+@media(min-width:900px){[data-look=modern] .benefits{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
+[data-look=modern] .dining{--soft:#c9c9c9;background:#000;color:#fff}
+[data-look=modern] .dining-pic{aspect-ratio:3/2}
+[data-look=modern] .dishes{grid-column:1/-1;margin-top:clamp(12px,3vw,40px)}
+@media(min-width:900px){
+  [data-look=modern] .dining{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);align-items:end}
+  [data-look=modern] .dining-pic{margin-left:calc(-1*var(--gut))}
+}
+[data-look=modern] .kn{display:block;color:#c4122f}
+@media(min-width:861px){
+  [data-look=modern] .place-list{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(48px,5vw,80px) clamp(24px,2.6vw,44px)}
+  [data-look=modern] .place-list li{grid-column:span 4}
+  [data-look=modern] .place-list li:nth-child(1),[data-look=modern] .place-list li:nth-child(4){grid-column:span 7}
+  [data-look=modern] .place-list li:nth-child(2),[data-look=modern] .place-list li:nth-child(3){grid-column:span 5}
+  [data-look=modern] .place-list li:nth-child(-n+4) .photo{aspect-ratio:auto;height:clamp(300px,33vw,500px)}
+}
+@media(max-width:860px){[data-look=modern] .place-list{gap:44px}}
+[data-look=modern] .gallery{background:#000;color:#fff;padding-inline:0;padding-bottom:0}
+[data-look=modern] .gallery h2{padding-inline:var(--gut)}
+[data-look=modern] .dock{--dock-on:#f6c400;--dock-on-ink:#000}
+
+/* ================= BEACH: daylight, sea colours, round corners ================= */
+[data-look=beach]{
+  --page:#fff;--ink:#0c2f3a;--soft:#48646d;--focus:#0b6b86;--tint:#e2f3f3;--tint-ink:#0c2f3a;--mark:#c8371f;
+  --display:"Google Sans Flex","Segoe UI",sans-serif;--display-w:700;--track:-.035em;
+  --body:"Google Sans Flex","Segoe UI",sans-serif;--strong:600;--num:"Google Sans Flex",sans-serif;--num-w:700;--seg-w:600;
+  --h1:clamp(2.625rem,5.6vw,5.5rem);--h2:clamp(2rem,3.8vw,3.375rem);--h3:1.625rem;
+  --over:#fff;--top-bg:#fff;--top-ink:#0c2f3a;--top-line:1px solid #d5e6e8;
+  --btn:#c8371f;--btn-ink:#fff;--btn-hover:#0b4a5c;--btn-hover-ink:#fff;--btn-r:999px;--card-r:22px;--round:999px;--tile-r:16px;--day-r:999px;
+  --panel:#fff;--panel-ink:#0c2f3a;--panel-soft:#48646d;--panel-line:#cfe2e4;--panel-hover:#eef8f8;--panel-bad:#b3261e;
+  --rule:1px solid #a9c3c8;--hair:1px solid #cfe2e4;--good:#1d7a46;--bad:#b3261e;--pick:#0b6b86;--pick-ink:#fff;--here:#c8371f;
+  --foot:#0b4a5c;--foot-ink:#fff;
+}
+[data-look=beach] .hero{grid-template-rows:1fr auto;padding-block-end:92px!important}
+[data-look=beach] .hero-pic{inset:0}
+[data-look=beach] .hero-pic img{object-position:50% 60%}
+[data-look=beach] .hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(4 38 52/.6),transparent 32%),linear-gradient(75deg,rgb(4 38 52/.86),rgb(4 38 52/.52) 44%,transparent 74%)}
+[data-look=beach] .hero-text{align-self:end;max-width:760px;padding-block:24px 40px}
+[data-look=beach] .book{--book-r:32px;--seg-r:26px;box-shadow:0 24px 60px rgb(4 38 52/.3)}
+@media(max-width:860px){
+  [data-look=beach] .hero{grid-template-rows:minmax(320px,46svh) auto;padding-bottom:36px!important;min-height:0;color:var(--ink)}
+  [data-look=beach] .hero-text{color:#fff}
+  [data-look=beach] .hero-pic{bottom:auto;height:calc(max(320px,46svh) + var(--top-h) + 100px);border-radius:0 0 28px 28px}
+  [data-look=beach] .hero-pic::after{background:linear-gradient(rgb(4 38 52/.74),rgb(4 38 52/.42) 24%,rgb(4 38 52/.66) 52%,rgb(4 38 52/.88) 84%)}
+  [data-look=beach] .book{box-shadow:0 8px 24px rgb(4 38 52/.16)}
+}
+[data-look=beach] .room-list{gap:52px 32px;margin-top:40px}
+[data-look=beach] .room{display:grid;grid-template-rows:auto 1fr;gap:20px}
+[data-look=beach] .room-text{display:grid;grid-template-rows:auto auto auto 1fr auto}
+[data-look=beach] .room h3{font-size:1.875rem}
+@media(min-width:861px){
+  [data-look=beach] .room-list{grid-template-columns:1fr 1fr}
+  [data-look=beach] .room:first-child{grid-column:1/-1;grid-template:auto/minmax(0,1.4fr) minmax(0,1fr);gap:48px;padding-right:48px;background:var(--tint);border-radius:22px}
+  [data-look=beach] .room:first-child .track{aspect-ratio:auto;height:100%;min-height:100%}
+  [data-look=beach] .room:first-child .room-text{padding-block:32px}
+}
+[data-look=beach] .about{background:var(--tint)}
+[data-look=beach] .about-pic,[data-look=beach] .dining-pic,[data-look=beach] .dishes .photo,[data-look=beach] .place-list .photo{border-radius:22px}
+@media(min-width:900px){
+  [data-look=beach] .about{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  [data-look=beach] .about-pic{grid-area:1/1/4/2;aspect-ratio:auto;min-height:560px}
+}
+[data-look=beach] .places{background:var(--foot);color:#fff;--soft:#cfe6ea;--focus:#fff}
+[data-look=beach] .place-list{gap:44px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+@media(min-width:861px){[data-look=beach] .place-list li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center}[data-look=beach] .place-list li:first-child .photo{margin:0}[data-look=beach] .place-list li:first-child h3{font-size:2.5rem}}
+[data-look=beach] .mosaic{gap:14px}
+@media(min-width:900px){[data-look=beach] .dining{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}[data-look=beach] .dining-pic{order:2}[data-look=beach] .dishes{grid-column:1/-1;order:3}}
+[data-look=beach] .dining{padding-top:0}
+[data-look=beach] .benefits{background:var(--tint)}
+@media(min-width:1240px){[data-look=beach] .benefits ul{grid-template-columns:repeat(4,1fr)}}
+/* Map: sand and sea */
+[data-look=beach] .map{background:#d6edf3;border-radius:22px}
+[data-look=beach] .map .land{fill:#f4e8d0}
+
+/* ================= HERITAGE: red and white temple colours ================= */
+[data-look=heritage]{
+  --page:#fff;--ink:#2a120c;--soft:#6a463c;--focus:#a4600a;--tint:#f8ebe6;--tint-ink:#2a120c;--mark:#7d1d12;
+  --display:"Rozha One",Georgia,serif;--display-w:400;--track:0;
+  --body:"Tiro Kannada",Georgia,serif;--strong:400;--num:"Rozha One",serif;--num-w:400;
+  --h1:clamp(2.625rem,4.9vw,4.875rem);--h2:clamp(2rem,3.7vw,3.25rem);--h3:1.75rem;
+  --over:#fff;--top-bg:#7d1d12;--top-ink:#fff;--top-line:1px solid #c98d80;
+  --btn:#7d1d12;--btn-ink:#fff;--btn-hover:#2a120c;--btn-hover-ink:#fff;--btn-r:0;--card-r:0;
+  --panel:#fff;--panel-ink:#2a120c;--panel-soft:#6a463c;--panel-line:#d9aaa0;--panel-hover:#f8ebe6;--panel-bad:#7d1d12;
+  --rule:1px solid #7d1d12;--hair:1px solid #e0bab1;--good:#1d7a46;--bad:#b3261e;--pick:#7d1d12;--pick-ink:#fff;--here:#f0b94a;
+  --foot:#7d1d12;--foot-ink:#fff;--wall:#7d1d12;
+  --frieze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 28'%3E%3Cpath d='M0 27h48M0 1h48' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M24 5c5 5 5 11 0 17-5-6-5-12 0-17zM22 22C14 21 9 17 8 10c7 1 12 5 14 12zM26 22c8-1 13-5 14-12-7 1-12 5-14 12z' fill='%23fff'/%3E%3Ccircle cx='0' cy='14' r='3.5' fill='%23f0b94a'/%3E%3Ccircle cx='48' cy='14' r='3.5' fill='%23f0b94a'/%3E%3C/svg%3E");
+}
+[data-look=heritage] .demo{background:#2a120c}
+[data-look=heritage] .top .btn,[data-look=heritage] .book .btn{--btn:#f0b94a;--btn-ink:#2a120c}
+[data-look=heritage] .top .btn:hover{--fill:#fff;color:#2a120c}
+/* Words and booking on the red wall, framed photo beside them */
+[data-look=heritage] .hero{background:var(--wall);gap:28px clamp(32px,5vw,80px);align-content:center;padding-block-end:100px!important}
+[data-look=heritage] .hero-pic{position:relative;inset:auto;z-index:0;height:clamp(180px,24svh,300px);margin:7px;outline:1px solid #fff;outline-offset:6px;animation:none}
+[data-look=heritage] .hero::after{content:"";position:absolute;inset:auto 0 0;height:28px;background:var(--frieze) center/48px 28px repeat-x}
+[data-look=heritage] .book{grid-template-columns:1fr 1fr}
+[data-look=heritage] .seg{padding:14px 22px;min-height:84px}
+[data-look=heritage] .seg:nth-child(2){padding-left:52px}
+[data-look=heritage] .seg:nth-child(3){grid-area:2/1}
+[data-look=heritage] .seg:nth-child(3)::before{inset:0 22px auto;width:auto;height:1px}
+[data-look=heritage] .seg strong{font-size:1.375rem}
+[data-look=heritage] .seg:nth-child(3) strong{font-size:1.125rem}
+[data-look=heritage] .book .btn{grid-area:2/2;margin:14px 16px 14px 0;min-height:56px;padding-inline:14px}
+[data-look=heritage] .deal{padding:0 22px 16px}
+@media(max-width:480px){[data-look=heritage] .seg:nth-child(3) strong{font-size:1rem}[data-look=beach] .seg strong{font-size:1.375rem}[data-look=beach] .seg:nth-child(3) strong{font-size:1.0625rem}}
+@media(max-width:859px){[data-look=heritage] .hero{align-content:start;min-height:0;padding-block:calc(var(--top-h) + 8px) 64px!important}}
+@media(min-width:600px) and (max-width:859px){[data-look=heritage] .hero-pic{height:40svh}}
+@media(min-width:860px){
+  [data-look=heritage] .hero{grid-template:1fr auto/minmax(0,1fr) minmax(0,1.12fr)}
+  [data-look=heritage] .hero-pic{grid-area:1/2/3/3;height:auto;min-height:480px;margin-block:20px}
+  [data-look=heritage] .hero-text{align-self:end}
+}
+[data-look=heritage] .hero-text p{font-size:1.1875rem}
+[data-look=heritage] :is(.about-pic,.room .slides,.dining-pic){margin:7px;outline:1px solid var(--frame,#7d1d12);outline-offset:6px}
+@media(min-width:900px){
+  [data-look=heritage] .about{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto 1fr}
+  [data-look=heritage] .about-pic{grid-area:1/2/4/3;aspect-ratio:auto;min-height:520px}
+}
+[data-look=heritage] .places{background:#331812;color:#fff;--soft:#e6c9c1;--focus:#f0b94a}
+[data-look=heritage] .kn{display:block;color:#f0b94a}
+[data-look=heritage] .place-list{gap:0}
+[data-look=heritage] .place-list li{display:grid;gap:18px 48px;padding:32px 0;border-top:1px solid #a1756a;align-items:center}
+[data-look=heritage] .place-list .photo{margin:0}
+@media(min-width:760px){[data-look=heritage] .place-list li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}[data-look=heritage] .place-list li:nth-child(even){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}[data-look=heritage] .place-list li:nth-child(even) .photo{order:2}[data-look=heritage] .place-list .photo{aspect-ratio:16/9}}
+[data-look=heritage] .room-list{gap:clamp(64px,7vw,104px)}
+[data-look=heritage] .room{display:grid;gap:28px clamp(32px,5vw,72px);align-items:center}
+[data-look=heritage] .room h3{font-size:clamp(1.875rem,2.8vw,2.5rem)}
+@media(min-width:900px){
+  [data-look=heritage] .room{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  [data-look=heritage] .room:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  [data-look=heritage] .room:nth-child(even) .slides{order:2}
+  [data-look=heritage] .dining{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center}
+  [data-look=heritage] .dishes{grid-column:1/-1}
+}
+[data-look=heritage] .dining{background:var(--tint)}
+[data-look=heritage] .mosaic{gap:12px}
+[data-look=heritage] .benefits{background:#f0b94a;--ink:#2a120c}
+[data-look=heritage] .benefits li{border-top:1px solid #7d1d12;padding-top:16px}
+@media(min-width:900px){[data-look=heritage] .benefits{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}}
+
+/* ================= BUSINESS: search first, then compare ================= */
+[data-look=business]{
+  --page:#fff;--ink:#16181d;--soft:#555b66;--focus:#1d3fd1;--tint:#eef0f3;--tint-ink:#16181d;--mark:#1d3fd1;
+  --display:Archivo,Arial,sans-serif;--display-w:800;--track:-.035em;
+  --body:Archivo,Arial,sans-serif;--strong:600;--num:Archivo,sans-serif;--num-w:800;--seg-w:600;
+  --h1:clamp(2.125rem,3.8vw,3.5rem);--h2:clamp(1.75rem,2.7vw,2.375rem);--h3:1.25rem;--sec:clamp(56px,6vw,88px);
+  --over:#16181d;--top-bg:#fff;--top-ink:#16181d;--top-line:1px solid #c9cdd4;
+  --btn:#1d3fd1;--btn-ink:#fff;--btn-hover:#16181d;--btn-hover-ink:#fff;--btn-r:5px;--card-r:8px;--round:5px;--tile-r:6px;--day-r:5px;
+  --panel:#fff;--panel-ink:#16181d;--panel-soft:#555b66;--panel-line:#c9cdd4;--panel-hover:#eef0f3;--panel-bad:#b3261e;
+  --rule:1px solid #c9cdd4;--hair:1px solid #dcdfe4;--good:#1d7a46;--bad:#b3261e;--pick:#1d3fd1;--pick-ink:#fff;--here:#1d3fd1;
+  --foot:#16181d;--foot-ink:#fff;--line:#c9cdd4;
+}
+[data-look=business] body{font-size:1rem;line-height:1.55}
+[data-look=business] .top .brand{font-size:1.3125rem}
+[data-look=business] .hero{min-height:0;background:var(--tint);gap:28px 48px;padding-block-end:44px!important}
+[data-look=business] .hero-pic{position:relative;inset:auto;z-index:0;height:220px;border-radius:8px;animation:none}
+[data-look=business] .hero-text p{font-size:1.125rem;margin-top:16px}
+[data-look=business] .book{border:1px solid var(--field,#767c87)}
+[data-look=business] .book{--seg-r:6px}
+[data-look=business] .seg strong,[data-look=business] .seg:nth-child(3) strong{font-size:1.25rem}
+@media(max-width:480px){[data-look=business] .seg:nth-child(3) strong{font-size:1.0625rem}}
+@media(min-width:861px){
+  [data-look=business] .hero{grid-template:clamp(280px,42svh,400px) auto/minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+  [data-look=business] .hero-pic{grid-area:1/2;height:100%}
+  [data-look=business] .hero-text{grid-area:1/1}
+  [data-look=business] .book{grid-area:2/1/3/3}
+  [data-look=business] .seg{min-height:84px;padding-block:14px}
+}
+/* Rows line up like a table, so rooms can be compared straight down */
+[data-look=business] .rooms{padding-top:clamp(36px,4vw,56px)}
+[data-look=business] .result{font-size:1rem}
+[data-look=business] .room-list{margin-top:24px;border-top:2px solid var(--ink)}
+[data-look=business] .room{display:grid;gap:20px 28px;padding:24px 0;border-bottom:1px solid var(--line)}
+[data-look=business] .room .slides{align-self:start}
+[data-look=business] .about-room{font-size:1rem;margin-top:4px}
+[data-look=business] .price strong{font-size:1.5rem}
+[data-look=business] .room .facts{margin-top:14px}
+[data-look=business] .room .facts div{border:0;padding:4px 0}
+[data-look=business] .room .amen{margin-top:10px}
+[data-look=business] .room .btn{min-height:44px;padding-inline:18px}
+@media(min-width:640px){[data-look=business] .room{grid-template-columns:220px minmax(0,1fr)}}
+@media(min-width:1080px){
+  [data-look=business] .room{grid-template-columns:240px minmax(0,1fr)}
+  [data-look=business] .room-text{display:grid;grid-template:auto auto 1fr/minmax(0,1.6fr) minmax(0,1.15fr) 230px;column-gap:32px}
+  [data-look=business] .room .facts{grid-area:3/1;grid-template-columns:1.15fr 1fr 1.25fr}
+  [data-look=business] .room .amen{grid-area:1/2/4/3;display:block;margin:0}
+  [data-look=business] .room-foot{grid-area:1/3/4/4;margin:0}
+}
+[data-look=business] .room .full{display:none}
+[data-look=business] .room .arrow{height:36px;width:36px;bottom:8px}
+[data-look=business] .room .slides .prev{right:48px}
+[data-look=business] .room .slides .next{right:8px}
+[data-look=business] .benefits{background:var(--tint)}
+@media(min-width:1080px){[data-look=business] .benefits ul{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){
+  [data-look=business] .about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  [data-look=business] .about-pic{grid-row:1/4;grid-column:2;aspect-ratio:auto;min-height:420px}
+  [data-look=business] .dining{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  [data-look=business] .dishes{grid-column:1/-1}
+}
+[data-look=business] :is(.about-pic,.dining-pic,.dishes .photo,.place-list .photo){border-radius:8px}
+[data-look=business] .place-list{gap:36px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+[data-look=business] .place-list h3{font-size:1.1875rem}
