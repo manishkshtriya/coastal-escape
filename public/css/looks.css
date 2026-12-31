@@ -81,6 +81,29 @@
 [data-look=classic] .room h3{font-size:clamp(2.125rem,3.2vw,3.125rem);line-height:1.05}
 [data-look=classic] .amen li::before{height:5px;width:5px;top:.66em;transform:rotate(45deg)}
 [data-look=classic] .btn{letter-spacing:.01em}
+
+/* Finer details: lighter headings, a raised middle arch and more room to breathe */
+[data-look=classic]{--display-w:500;--sec:clamp(84px,11vw,176px)}
+[data-look=classic] h1{letter-spacing:-.018em}
+[data-look=classic] .top .brand{font-weight:700}
+@media(min-width:861px){
+  [data-look=classic] .hero-pic{--drop:clamp(22px,5svh,48px);--top:calc(var(--drop) + var(--w)/2 - 1px);
+    --arch:radial-gradient(circle closest-side,#000 calc(100% - 1px),transparent);--wall:linear-gradient(#000 0 0);
+    --mask:var(--arch) 0 0/var(--w) var(--w) no-repeat,var(--wall) 0 calc(var(--w)/2 - 1px)/var(--w) 100% no-repeat,
+      var(--arch) 0 var(--drop)/var(--w) var(--w) no-repeat,var(--wall) 0 0/0 0 no-repeat;
+    --x2:calc(var(--w) + var(--gap));--x3:calc(2*(var(--w) + var(--gap)));
+    -webkit-mask:var(--arch) 0 var(--drop)/var(--w) var(--w) no-repeat,var(--wall) 0 var(--top)/var(--w) calc(100% - var(--top)) no-repeat,
+      var(--arch) var(--x2) 0/var(--w) var(--w) no-repeat,var(--wall) var(--x2) calc(var(--w)/2 - 1px)/var(--w) calc(100% - var(--w)/2 + 1px) no-repeat,
+      var(--arch) var(--x3) var(--drop)/var(--w) var(--w) no-repeat,var(--wall) var(--x3) var(--top)/var(--w) calc(100% - var(--top)) no-repeat;
+    mask:var(--arch) 0 var(--drop)/var(--w) var(--w) no-repeat,var(--wall) 0 var(--top)/var(--w) calc(100% - var(--top)) no-repeat,
+      var(--arch) var(--x2) 0/var(--w) var(--w) no-repeat,var(--wall) var(--x2) calc(var(--w)/2 - 1px)/var(--w) calc(100% - var(--w)/2 + 1px) no-repeat,
+      var(--arch) var(--x3) var(--drop)/var(--w) var(--w) no-repeat,var(--wall) var(--x3) var(--top)/var(--w) calc(100% - var(--top)) no-repeat}
+}
+/* A short brass line under each centred heading */
+[data-look=classic] :is(.about,.benefits,.gallery,.dining) h2::after,[data-look=classic] .places-head h2::after{content:"";display:block;width:56px;height:1px;margin:22px auto 0;background:var(--brass)}
+[data-look=classic] .dining h2::after{background:#e5c98f}
+/* Place photos repeat the arch from the front page */
+[data-look=classic] .places .photo{border-radius:999px 999px 20px 20px/55% 55% 20px 20px;overflow:hidden}
 @media(min-width:900px){
   [data-look=classic] .room .track{aspect-ratio:2.05}
   [data-look=classic] .room-text{display:grid;grid-template:auto auto 1fr/minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(32px,4.4vw,72px)}

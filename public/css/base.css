@@ -1,6 +1,7 @@
 /* Base: fonts, reset, and the parts every look shares.
    Nothing here decides a colour or a font. Those come from the variables in looks.css. */
 
+@font-face{font-family:"Libre Caslon Condensed";font-weight:500;font-display:swap;src:url(../fonts/caslon-500.woff2) format("woff2")}
 @font-face{font-family:"Libre Caslon Condensed";font-weight:700;font-display:swap;src:url(../fonts/caslon-700.woff2) format("woff2")}
 @font-face{font-family:"Libre Caslon Condensed";font-weight:700;font-display:swap;src:url(../fonts/halant-rupee.woff2) format("woff2");unicode-range:U+20B9}
 @font-face{font-family:"Jost";font-weight:100 499;font-display:swap;src:url(../fonts/jost-var.woff2) format("woff2")}
