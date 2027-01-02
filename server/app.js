@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
+const mongoose = require('mongoose');
 const helmet = require('helmet');
 const compression = require('compression');
 const cookieParser = require('cookie-parser');
@@ -55,6 +56,13 @@ function createApp({ razorpay, jwtSecret, production = false, maxTries = 30 }) {
   );
 
   app.use(compression()); // sends text files zipped, about a quarter of the size
+
+  // No database yet: say so at once, so nobody waits on a page that cannot answer.
+  app.use('/api', (req, res, next) =>
+    mongoose.connection.readyState === 1
+      ? next()
+      : res.status(503).set('Cache-Control', 'no-store').json({ error: 'Our booking desk is just waking up. Please try again in a minute.' }),
+  );
 
   app.post('/api/payments/webhook', ...createWebhook({ payments }));
   app.use('/api', express.json({ limit: '20kb' }), cookieParser(), auth.who, (req, res, next) => {

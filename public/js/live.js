@@ -405,9 +405,17 @@ account.addEventListener('click', (e) => {
 if (LIVE) {
   root.classList.add('live');
   $('open-account').addEventListener('click', openAccount);
-  refresh().catch((e) => {
-    $('form-error').textContent = e.message;
-  });
+  let waiting = ''; // the message shown while the server wakes up
+  const wake = () =>
+    refresh()
+      .then(() => {
+        if (waiting && $('form-error').textContent === waiting) $('form-error').textContent = '';
+      })
+      .catch((e) => {
+        $('form-error').textContent = waiting = e.message;
+        if (e.status >= 502) setTimeout(wake, 4000); // asks again by itself until the rooms load
+      });
+  wake();
   addEventListener('pageshow', (e) => {
     if (e.persisted) refresh().catch(() => {});
   }); // back button
